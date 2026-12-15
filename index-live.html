@@ -1,139 +1,94 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="js/animation.js" defer></script>
-    <title>fanart site</title>
-    <link rel="stylesheet" href="css/live.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baskervville+SC&display=swap" rel="stylesheet">
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
-<link rel="stylesheet" type="text/css" href="https://coco-factory.jp/ugokuweb/wp-content/themes/ugokuweb/data/reset.css">
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Modaal/0.4.4/css/modaal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flickity/1.0.0/flickity.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live — Eve fan art site</title>
+  <meta name="description" content="Eveの次のライブまでのカウントダウンと、これからの日程、これまでの公演。">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="img/OIP.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville+SC:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="expect" href="#ready" blocking="render">
+  <script src="js/enter.js"></script>
 </head>
-<body class="fade-in">
-    <div class="top" id="TOP"></div>
-    <a href="#TOP"><img class="farst-img" src="img/OIP.jpg" alt=""></a>
-
-<div class="live-top"><h2>LIVE</h2></div>
-    <img class="home-59" src="img/home_main_img59.jpg" alt="under blue">
-
-    
-    <div class="openbtn1"><span></span><span></span><span></span></div>
-    <nav id="g-nav">
-        <div id="g-nav-list"><!--ナビの数が増えた場合縦スクロールするためのdiv※不要なら削除-->
-            <ul>
-                <li><a href="index.html">TOP</a></li>  
-                <hr>
-                <li><a href="index-news.html">NEWS</a></li>
-                <li><a href="index-live.html">LIVE</a></li>
-                <hr>
-                <li><a href="idnex-discography.html">DISCOGRAPHY</a></li>
-                <li><a href="index-profile.html">PROFILE</a></li>
-                <li><a href="https://letons11mrty.github.io/eve-player/">EVE PLAYER</a></li>
-                <hr>
-                <li><a href="https://eveofficialstore.com/"target="blank">GOODS</a></li>
-            </ul>
-        </div>
+<body data-page="live">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="head">
+    <a class="logo" href="index.html" aria-label="トップへ"><img src="img/OIP.webp" alt="" width="218" height="234"><span>Eve<small>fan art site</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">メニュー</span><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="メインメニュー">
+      <a href="index.html">TOP</a>
+      <a href="index-news.html">NEWS</a>
+      <a href="index-live.html" aria-current="page">LIVE</a>
+      <a href="index-discography.html">DISCOGRAPHY</a>
+      <a href="index-profile.html">PROFILE</a>
+      <a href="https://letons11mrty.github.io/eve-player/" title="開くと音が出ます">EVE PLAYER<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">（音が出ます）</span></a>
+      <a href="https://eveofficialstore.com/" target="_blank" rel="noopener">GOODS</a>
     </nav>
-    <div class="circle-bg"></div>
-
-
-<section class="timer">
-    <div class="next"><p>>>>NEXT LIVE<<<</p></div>
-    <div class="neon"><div id="CDT"></div></div>
-    <div class="day"><p>DAY</p></div>
-</section>
-    <div id="content1" class="content-box visible">
-        <hr class="none">
-        <p>DAY1</p>
-        <p>2025.8.23(土)</p>
-        <p class="small-p">open 17:00 start 19:00</p>
-        <div class="access"><a href="https://k-arena.com/access/">Kアリーナ横浜</a></div>
-        <p class="trans-p">Eve Live 2025 「Under Blue」 </p>
-        <hr class="hr-info">
-        <p>DAY2</p>
-        <p>2025.8.24(日)</p>
-        <p class="small-p">open 15:30 start 17:00</p>
-        <div class="access"><a href="https://k-arena.com/access/">Kアリーナ横浜</a></div>
-        <p class="trans-p">Eve Live 2025 「Under Blue」 </p>
-        <hr class="hr-info">
-    </div>
-    
-</div>
-
-
-<div class="carousel">
-<div class="carouselSlide left">
-    <ul>
-        <li><img src="img/touhi-slide.jpg" alt="Image 1"></li>
-        <li><img src="img/gunjou-slide.jpg" alt="Image 2"></li>
-        <li><img src="img/hakugin_slide.jpg" alt="Image 3"></li>
-        <li><img src="img/avan-slide.jpg" alt="Image 4"></li>
-        <li><img src="img/kokoroyohou-slide.jpg" alt="Image 5"></li>
-        <li><img src="img/bokurano-slidejpg.jpg" alt="Image 6"></li>
+  </header>
+  <main id="main">
+    <section class="live-hero">
+      <div class="shard is-a">
+        <h1 class="title">LIVE</h1>
+        <p class="next-count" data-count="2026-12-29T00:00:00+09:00"><b>---</b><span>DAYS</span></p>
+      </div>
+      <div class="shard is-b">
+        <div>
+          <p class="next-label">NEXT LIVE</p>
+          <div class="next-info" data-next><h2>COUNTDOWN JAPAN 26/27</h2><p>2026.12.29（火） 幕張メッセ（千葉）</p></div>
+          <p class="next-note">日程・チケットは変わることがあります。<br>最新の情報は<a href="https://eveofficial.com/live/" target="_blank" rel="noopener">Eve公式サイトのLIVE</a>で確認してください。</p>
+        </div>
+      </div>
+      <i class="next-slash" aria-hidden="true"></i>
+    </section>
+    <section class="block">
+      <header class="block-head"><h2>SCHEDULE</h2></header>
+      <ul class="news snap" data-lives></ul>
+    </section>
+    <section class="block">
+      <header class="block-head"><h2>ARCHIVE</h2></header>
+      <article class="show">
+        <img src="img/home_main_img66.webp" alt="Eve Arena Tour 2025 [Under Blue]のビジュアル" width="1300" height="600" loading="lazy">
+        <div><h3>Eve Arena Tour 2025 [Under Blue]</h3>
+        <p class="show-text">自身最大規模の全国アリーナツアー。全公演のチケットが完売しました。会場の景色は、Blu-ray・DVDで観られます。</p>
+        <dl><div><dt>日程</dt><dd>2025.7.12 – 8.24</dd></div><div><dt>Blu-ray・DVD</dt><dd>2025.12.24 発売</dd></div></dl>
+        <p><a class="btn" href="index-discography.html#underblue_film">セットリストを見る</a></p></div>
+      </article>
+      <ul class="past snap">
+        <li><span>2026.7.5</span>対バンイベント [TATSUYA KITANI Presents “Hugs Vol.6”]</li>
+        <li><span>2026.7.4 – 8.16</span>Eve Zepp Tour 2026 [廻帰]</li>
+        <li><span>2026.5.23 – 5.24</span>Eve Live 2026 [Re:Smile]</li>
+        <li><span>2025.11.22 – 11.23</span>Eve Anniversary Live [UNDERCOVER]</li>
+        <li><span>2025.11.14</span>韓国・WONDERLIVET 2025</li>
+        <li><span>2024.12.30</span>COUNTDOWN JAPAN 24/25</li>
+        <li><span>2024.12.24</span>Eveの日 [ Under Blue Premium Live ]</li>
+        <li><span>2024.10.5 – 10.6</span>Eve Asia Tour 2024 Additional LIVE [Culture] IN SEOUL</li>
+        <li><span>2024.8.20 – 8.21</span>Eve Asia Tour 2024 追加公演 [文化]</li>
+        <li><span>2024.5.12 – 6.9</span>Eve Asia Tour 2024 [Culture]</li>
+        <li><span>2023.12.28 – 12.31</span>COUNTDOWN JAPAN 23/24</li>
+        <li><span>2023.11.25 – 11.26</span>Eve Live 2023 [花嵐]</li>
+        <li><span>2023.8.19 – 8.27</span>Eve Arena Tour 2023［虎狼来］</li>
+        <li><span>2022.8.29 – 8.30</span>Eve Live Tour 2022 廻人 日本武道館 追加公演</li>
+      </ul>
+    </section>
+  </main>
+  <div class="bands"><div class="band" data-dir="-1" aria-hidden="true"><div class="band-run"><img src="img/touhi-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/gunjou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/hakugin-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/avan-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/kokoroyohou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/bokurano-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/anderground-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/demon-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/touhi-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/gunjou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/hakugin-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/avan-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/kokoroyohou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/bokurano-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/anderground-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/demon-slide.webp" alt="" width="800" height="450" loading="lazy"></div></div><div class="band" data-dir="1" aria-hidden="true"><div class="band-run"><img src="img/lezon-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/anbi-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/touhikou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/lastdance-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/bokurano-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/kokoroyohou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/gunjou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/hakugin-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/lezon-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/anbi-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/touhikou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/lastdance-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/bokurano-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/kokoroyohou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/gunjou-slide.webp" alt="" width="800" height="450" loading="lazy"><img src="img/hakugin-slide.webp" alt="" width="800" height="450" loading="lazy"></div></div></div>
+  <footer class="foot">
+    <a class="foot-top" href="#main">先頭へ戻る</a>
+    <ul class="sns" aria-label="Eveの公式アカウント">
+      <li><a href="https://eveofficial.com/" target="_blank" rel="noopener">Eve公式サイト</a></li>
+      <li><a href="https://www.youtube.com/user/ooo0eve0ooo" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://x.com/oo0eve0oo?lang=ja" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://www.instagram.com/eve_harapeco/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://line.me/R/ti/p/@oo0eve0oo" target="_blank" rel="noopener">LINE</a></li>
     </ul>
-    <ul>
-        <li><img src="img/anderground-slide.png" alt="Image 1"></li>
-        <li><img src="img/demon-slide.jpg" alt="Image 2"></li>
-        <li><img src="img/touhikou-slide.jpg" alt="Image 3"></li>
-        <li><img src="img/lezon-slide.jpg" alt="Image 4"></li>
-        <li><img src="img/gunjou-slide.jpg" alt="Image 5"></li>
-        <li><img src="img/hakugin_slide.jpg" alt="Image 6"></li>
-    </ul>
-</div>
-
-<div class="carouselSlide right">
-    <ul>
-        <li><img src="img/lezon-slide.jpg" alt="Image 7"></li>
-        <li><img src="img/anbi-slidejpg.jpg" alt="Image 8"></li>
-        <li><img src="img/demon-slide.jpg" alt="Image 9"></li>
-        <li><img src="img/bokurano-slidejpg.jpg" alt="Image 10"></li>
-        <li><img src="img/kokoroyohou-slide.jpg" alt="Image 11"></li>
-        <li><img src="img/lastdance-slide.jpg" alt="Image 12"></li>
-    </ul>
-    <ul>
-        <li><img src="img/gunjou-slide.jpg" alt="Image 7"></li>
-        <li><img src="img/hakugin_slide.jpg" alt="Image 8"></li>
-        <li><img src="img/bokurano-slidejpg.jpg" alt="Image 9"></li>
-        <li><img src="img/lezon-slide.jpg" alt="Image 10"></li>
-        <li><img src="img/touhikou-slide.jpg" alt="Image 11"></li>
-        <li><img src="img/anderground-slide.png" alt="Image 12"></li>
-    </ul>
-</div>
-<div class="top-remove"><a href="#TOP"><img src="img/top-remove.png" alt=""></a></div>
-<nav>
-    <ul class="end-icon">
-        <li><a href="https://www.instagram.com/eve_harapeco/"><i class="fa-brands fa-square-instagram"></i></a></li>
-        <li><a href="https://x.com/oo0eve0oo?lang=ja"><i class="fa-brands fa-square-twitter"></i></a></li>
-        <li><a href="https://line.me/R/ti/p/@oo0eve0oo?from=page&openQrModal=true&searchId=oo0eve0oo"><i class="fa-brands fa-line"></i></a></li>
-        <li><a href="https://www.youtube.com/user/ooo0eve0ooo"><i class="fa-brands fa-youtube"></i></a></li>
-        <li><a href="https://www.tiktok.com/?_r=1"><i class="fa-brands fa-tiktok"></i></a></li>
-    </ul>
-</nav>
-</div>
-
-<div class="end">
-<a href="index.html"><img class="end-img" src="img/OIP.jpg" alt=""></a>
-<p>fanart site</p>
-
-<footer class="footer">
-    <a class="guideline" href="https://eveofficial.com/news/20170901131854.html">楽曲使用ガイドライン</a>
-    <p><small>&copy;eve all rights reserved</small></p>
-</footer>
-</div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flickity/1.0.0/flickity.pkgd.js"></script>
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="  crossorigin="anonymous"></script>
-    <script src="js/script.js"></script>
-    <script src="js/time.js"></script>
+    <p>Eveの音楽の良さを知ってほしくてつくった、非公式のファンアートサイトです。ご本人や所属事務所とは関係ありません。写真・楽曲・ジャケットなどの権利は、各権利者に帰属します。<br><a href="https://eveofficial.com/news/20170901131854.html" target="_blank" rel="noopener">楽曲使用ガイドライン（公式サイト）</a></p>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <i id="ready" hidden></i>
 </body>
 </html>

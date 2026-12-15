@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discography — Eve fan art site</title>
+  <meta name="description" content="Eveのアルバム、シングルから、小説やコミックまで。アニメや映画の主題歌も紹介します。">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="img/OIP.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville+SC:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="expect" href="#ready" blocking="render">
+  <script src="js/enter.js"></script>
+</head>
+<body data-page="disco">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="head">
+    <a class="logo" href="index.html" aria-label="トップへ"><img src="img/OIP.webp" alt="" width="218" height="234"><span>Eve<small>fan art site</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">メニュー</span><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="メインメニュー">
+      <a href="index.html">TOP</a>
+      <a href="index-news.html">NEWS</a>
+      <a href="index-live.html">LIVE</a>
+      <a href="index-discography.html" aria-current="page">DISCOGRAPHY</a>
+      <a href="index-profile.html">PROFILE</a>
+      <a href="https://letons11mrty.github.io/eve-player/" title="開くと音が出ます">EVE PLAYER<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">（音が出ます）</span></a>
+      <a href="https://eveofficialstore.com/" target="_blank" rel="noopener">GOODS</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="block is-first">
+      <h1 class="title">DISCOGRAPHY</h1>
+      <div class="tabs" data-disco-tabs></div>
+      <ul class="grid" data-grid></ul>
+    </section>
+    <dialog class="work" aria-labelledby="work-title">
+      <button class="work-close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="work-stage"><img class="work-img" alt=""></div>
+      <div class="work-text">
+        <div class="work-body" tabindex="-1" autofocus>
+          <p class="work-kind"></p>
+          <h2 id="work-title"></h2>
+          <p class="work-note"></p>
+          <div class="work-more"></div>
+        </div>
+        <div class="work-move"><button type="button" data-move="-1"></button><button type="button" data-move="1"></button></div>
+      </div>
+    </dialog>
+  </main>
+  <footer class="foot">
+    <a class="foot-top" href="#main">先頭へ戻る</a>
+    <ul class="sns" aria-label="Eveの公式アカウント">
+      <li><a href="https://eveofficial.com/" target="_blank" rel="noopener">Eve公式サイト</a></li>
+      <li><a href="https://www.youtube.com/user/ooo0eve0ooo" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://x.com/oo0eve0oo?lang=ja" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://www.instagram.com/eve_harapeco/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://line.me/R/ti/p/@oo0eve0oo" target="_blank" rel="noopener">LINE</a></li>
+    </ul>
+    <p>Eveの音楽の良さを知ってほしくてつくった、非公式のファンアートサイトです。ご本人や所属事務所とは関係ありません。写真・楽曲・ジャケットなどの権利は、各権利者に帰属します。<br><a href="https://eveofficial.com/news/20170901131854.html" target="_blank" rel="noopener">楽曲使用ガイドライン（公式サイト）</a></p>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/site.js"></script>
+  <i id="ready" hidden></i>
+</body>
+</html>
