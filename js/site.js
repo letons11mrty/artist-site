@@ -390,6 +390,8 @@
       if (dialog.scrollTop) dialog.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
     }
 
+    // 「前へ・次へ」で長い題名を折り返してよい位置（この語のあと）。ほかは空白でだけ折り返す
+    const breaks = /あびすいん|ゴースト|ティーンエイジ|フラットウッズの|モンスター/g;
     let current = null;
     const around = (d) => {
       const pool = shown.includes(current) ? shown : works;
@@ -410,7 +412,8 @@
       $('.work-more', dialog).innerHTML = more(w);
       $$('[data-move]', dialog).forEach((b) => {
         const x = around(Number(b.dataset.move));
-        b.innerHTML = `<img src="img/img_${x.id}.webp" alt="" width="48" height="48"><span><small>${b.dataset.move > 0 ? 'Next' : 'Prev'}</small>${x.title}</span>`;
+        b.innerHTML = `<i><img src="img/img_${x.id}.webp" alt="" width="114" height="112"></i><span><small>${b.dataset.move > 0 ? 'Next' : 'Prev'}</small><b>${x.title.replace(breaks, '$&<wbr>')}</b></span>`;
+        b.style.setProperty('--n', [...x.title].reduce((n, c) => n + (c < '\u0100' ? .62 : 1), 0).toFixed(1)); // 題名の長さ（全角を1とする）
         b.setAttribute('aria-label', `${b.dataset.move > 0 ? '次' : '前'}へ：${x.title}`);
       });
       if (!dialog.open) { dialog.showModal(); document.dispatchEvent(new Event('eve:open')); }

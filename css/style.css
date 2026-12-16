@@ -216,7 +216,7 @@ html:has(dialog.work[open]) .hero-list [aria-current]::after { animation-play-st
 .player p { display: flex; gap: 24px; justify-content: center; font-size: 14px; }
 .player :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
 .work-text { display: flex; flex-direction: column; min-height: 0; }
-.work-body { flex: 1; min-height: 0; overflow-y: auto; padding: 52px 32px 28px; scrollbar-width: thin; scrollbar-color: #aaa transparent; outline: 0; }
+.work-body { flex: 1; min-height: 0; overflow-y: auto; padding: 52px 32px 44px; scrollbar-width: thin; scrollbar-color: #aaa transparent; outline: 0; }
 .work-kind { color: #555; }
 .work-text h2 { margin: 6px 0 0; padding-right: 20px; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.25; word-break: auto-phrase; }
 .work-text h3 { display: flex; align-items: baseline; gap: 8px; margin: 32px 0 8px; font-size: 17px; }
@@ -265,26 +265,55 @@ button.track:hover, button.track.is-now { color: var(--blue); padding-left: 6px;
 .work-note:empty { display: none; }
 .work-more { margin-top: 22px; }
 /* リンクの手ざわり：触れると、斜めの切り口が左から走る */
-.names a, .official a, .go, .btn, .work-move button { background: linear-gradient(110deg, var(--wipe, #fff) 50%, #0000 50.2%) 100% 0 / 260% 100% no-repeat; transition: background-position 380ms cubic-bezier(.2, .8, .2, 1), color 160ms 60ms; }
-:is(.names a, .official a, .go, .btn, .work-move button):is(:hover, :focus-visible, :active) { background-position: 0 0; color: #000; }
+.official a, .go, .btn { background: linear-gradient(110deg, var(--wipe, #fff) 50%, #0000 50.2%) 100% 0 / 260% 100% no-repeat; transition: background-position 380ms cubic-bezier(.2, .8, .2, 1), color 160ms 60ms; }
+:is(.official a, .go, .btn):is(:hover, :focus-visible, :active) { background-position: 0 0; color: #000; }
 /* 明るい詳細画面の中だけは、白だと見えないので青 */
 .work { --wipe: var(--blue); }
-.work :is(.names a, .official a, .work-move button):is(:hover, :focus-visible, :active), .work-move button:is(:hover, :focus-visible) small { color: #fff; }
-.names { display: flex; flex-wrap: wrap; margin-left: -18px; clip-path: inset(0 0 0 10px); font: 400 20px/1.3 var(--serif); }
-.names a { position: relative; padding: 9px 12px 10px 18px; }
-.names a::before { content: ''; position: absolute; left: 4px; top: 14px; bottom: 14px; width: 1px; background: #999; rotate: 20deg; }
+.work .official a:is(:hover, :focus-visible, :active) { color: #fff; }
+/* 聴く・買う：青い面は、区切りの斜線と同じ20度の平行四辺形。斜線は面の左右の辺とちょうど重なる。
+   重なりは下から、斜線 → 行頭の斜線を隠す白 → 青い面 → 文字 */
+.names { --side: 14px; position: relative; isolation: isolate; display: flex; flex-wrap: wrap; margin-left: calc(var(--side) * -1); font: 400 20px/1.3 var(--serif); }
+.names::before { content: ''; position: absolute; z-index: -2; left: -8px; top: 0; bottom: 0; width: 16px; background: #fff; }
+.names a { position: relative; padding: 9px var(--side) 10px; transition: color 160ms 60ms; }
+.names a::before { content: ''; position: absolute; z-index: -3; left: 0; top: 14px; bottom: 14px; width: 1px; background: #999; transform: skewX(-20deg); }
+.names a::after { content: ''; position: absolute; z-index: -1; inset: 0; transform: skewX(-20deg); background: linear-gradient(var(--blue), var(--blue)) 0 0 / 0 100% no-repeat; transition: background-size 380ms var(--ease); }
+.names a:is(:focus-visible, :active) { color: #fff; }
+.names a:focus-visible { outline: 0; }
+.names a:focus-visible::after { outline: 2px solid #fff; outline-offset: -4px; }
+.names a:is(:focus-visible, :active)::after { background-size: 100% 100%; }
+@media (hover: hover) {
+  .names a:hover { color: #fff; }
+  .names a:hover::after { background-size: 100% 100%; }
+}
 .official { margin-top: 28px !important; }
 .official a, .go { display: inline-block; padding: 7px 18px 7px 0; border-bottom: 1px solid; font-family: var(--serif); transition: background-position 380ms cubic-bezier(.2, .8, .2, 1), color 160ms 60ms, padding 380ms cubic-bezier(.2, .8, .2, 1); }
 :is(.official a, .go):is(:hover, :focus-visible, :active) { padding-left: 9px; padding-right: 9px; }
-.work-move { flex: none; display: grid; grid-template-columns: 1fr 1fr; height: 76px; border-top: 1px solid #ddd; }
-.work-move button { position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0 20px 0 0; font-size: 15px; line-height: 1.35; text-align: left; }
-.work-move button + button { flex-direction: row-reverse; padding: 0 0 0 20px; text-align: right; }
-.work-move button + button::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: #999; rotate: 20deg; }
-.work-move img { flex: none; width: 76px; height: 100%; object-fit: cover; }
-.work-move button:first-child img { clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
-.work-move button:last-child img { clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%); }
-.work-move span { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.work-move small { display: block; transition: color 160ms; }
+/* 題名の大きさは、1行に収まる大きさを --n（題名の長さ。site.js で入れる）から出し、--min と --max の間に収める */
+/* 前へ・次へ：ボタンを20度の平行四辺形にして、画像の切り口・中央の線・青い面・押せる範囲を同じ斜めの辺でそろえる。
+   高さは題名に合わせて伸び、伸びても角度は変わらない。--over は、外側の角まで面を届かせるためのはみ出し（外枠で切る） */
+.work-move { container-type: inline-size; flex: none; display: grid; grid-template-columns: 1fr 1fr; overflow: clip; border-top: 1px solid #ddd; }
+.work-move button { --pic: 82px; --gap: 26px; --in: 16px; --over: 32px; --min: 15px; --max: 16px; display: flex; align-items: center; gap: var(--gap); min-width: 0; min-height: 112px; margin-left: calc(var(--over) * -1); padding-right: var(--in); overflow: hidden; transform: skewX(-20deg); text-align: left; background: linear-gradient(var(--blue), var(--blue)) 0 0 / 0 100% no-repeat; transition: background-size 420ms var(--ease), color 160ms 110ms; }
+.work-move button + button { flex-direction: row-reverse; margin: 0 calc(var(--over) * -1) 0 0; padding: 0 0 0 var(--in); border-left: 1px solid #ccc; text-align: right; background-position: 100% 0; }
+.work-move i { position: relative; flex: none; align-self: stretch; width: calc(var(--pic) + var(--over)); overflow: hidden; border: solid #ccc; border-width: 0 1px 0 0; }
+.work-move img { position: absolute; top: 0; left: var(--over); width: calc(var(--pic) + var(--over)); max-width: none; height: 100%; object-fit: cover; transform: skewX(20deg); will-change: transform; }
+.work-move button + button i { border-width: 0 0 0 1px; }
+.work-move button + button img { left: auto; right: var(--over); }
+.work-move span { flex: 1; min-width: 0; padding: 14px 0; transform: skewX(20deg); }
+.work-move small { display: block; margin-bottom: 3px; font-size: 12px; line-height: 1.3; transition: color 160ms 110ms; }
+.work-move b { display: block; font-size: clamp(var(--min), calc((50cqw - var(--pic) - var(--gap) - var(--in) - 2px) / var(--n, 8)), var(--max)); font-weight: 400; line-height: 1.4; word-break: keep-all; line-break: strict; overflow-wrap: anywhere; text-wrap: balance; }
+.work-move button:is(:focus-visible, :active) { background-size: 100% 100%; color: #fff; }
+.work-move button:is(:focus-visible, :active) small { color: #fff; }
+.work-move button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+@media (hover: hover) { /* スマホでは、押したあとに青が残らないように */
+  .work-move button:hover { background-size: 100% 100%; color: #fff; }
+  .work-move button:hover small { color: #fff; }
+}
+@container (max-width: 440px) {
+  .work-move button { --pic: 44px; --gap: 20px; --in: 12px; --min: 13px; --max: 15px; }
+}
+@container (max-width: 345px) {
+  .work-move button { --pic: 32px; --gap: 20px; --in: 12px; --min: 12px; --max: 14px; }
+}
 .work-close { position: absolute; right: 8px; top: 8px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; background: #fff; color: #000; }
 .work-close svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .work-close:hover { color: var(--blue); }
@@ -388,7 +417,8 @@ button.track:hover, button.track.is-now { color: var(--blue); padding-left: 6px;
   .work-stage.is-playing { position: sticky; top: 0; z-index: 1; height: auto; }
   .work-stage.is-playing .work-img { display: none; }
   .work-stage.is-playing { display: block; } .player { position: static; gap: 0; }
-  .work-body { overflow: visible; padding: 22px 18px 24px; }
+  .names { --side: 10px; } /* 左端の面が、画面の縁で切れない幅 */
+  .work-body { overflow: visible; padding: 22px 18px 40px; }
   .work-text h2 { padding-right: 0; }
   .mv { grid-template-columns: 132px 1fr; gap: 12px; min-height: 84px; }
   .mv-pic { width: 100%; height: 100%; aspect-ratio: auto; } .mv-text { padding-block: 8px; }
