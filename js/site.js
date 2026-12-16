@@ -137,32 +137,74 @@
   const liveList = $('[data-lives]');
   if (liveList) liveList.innerHTML = lives.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener"><time>${jpDate(l.date)}</time><strong>${l.title}<small>${l.place}</small></strong></a></li>`).join('');
 
-  $$('[data-count]').forEach((el) => {
+  // NEXT LIVE / Split。各字の送り幅と、高さ100のオリジナル字形。
+  const splitDigits = [
+    [70, 'M37 0C58 0 69 21 69 48C69 78 55 100 34 100C13 100 1 80 1 52C1 22 16 0 37 0ZM36 4C23 4 21 23 21 52C21 82 24 96 34 96C46 96 49 81 49 49C49 17 46 4 36 4Z'], // 0
+    [47, 'M0 20Q18 14 31 0H34V85Q34 95 47 96V99H0V96Q15 95 15 85V28Q15 21 0 23Z'], // 1
+    [67, 'M2 98V94C31 63 45 46 45 23C45 10 40 4 31 4C20 4 14 11 15 16C30 23 21 39 11 36C4 35 1 30 2 23C3 11 16 0 34 0C53 0 65 10 65 25C65 44 44 60 22 81H45C55 81 59 77 64 65H67L63 98Z'], // 2
+    [66, 'M6 25C10 6 25 0 38 0C71 0 73 35 40 45C77 46 72 87 38 97C21 103 1 98 1 87C1 76 16 75 19 85Q21 96 29 95C47 94 56 47 21 51L20 48C56 35 46 7 31 8Q16 7 9 26Z'], // 3
+    [74, 'M45 1H61V65H74L72 72H61V99H42V72H0V66ZM42 65V14L6 65Z'], // 4
+    [66, 'M15 3H60L64 0H66L59 20H17L14 39C34 30 64 35 64 62C64 85 42 100 21 100C11 100 0 96 0 87C0 77 15 76 18 86Q20 96 26 96C52 96 56 34 10 46L8 45Z'], // 5
+    [68, 'M62 0L63 3C37 9 22 26 20 48C27 40 34 37 43 37C76 37 75 100 34 100C13 100 1 83 1 59C1 25 27 4 62 0ZM20 55C19 80 22 96 34 96C51 96 53 43 36 43Q27 43 20 55Z'], // 6
+    [68, 'M4 0H7L11 3H67V7C48 40 40 66 38 96L16 100C19 73 36 46 56 21H20Q8 21 3 35H0Z'], // 7
+    [68, 'M43 43C82 60 70 100 33 100C-2 100 -12 65 20 54C-10 34 3 0 36 0C66 0 77 28 43 43ZM39 41C59 28 51 4 35 4C17 4 12 26 39 41ZM24 56C4 70 14 96 34 96C54 96 57 73 24 56Z'], // 8
+    [68, 'M5 100L4 97Q42 86 47 52C40 59 33 63 24 63C-9 63 -8 0 33 0C54 0 66 17 66 41C66 75 40 96 5 100ZM47 45C48 20 45 4 33 4C16 4 14 57 31 57Q40 57 47 45Z'], // 9
+  ];
+
+  function splitNumber(days, index) {
+    const text = String(days);
+    let x = 0;
+    const digits = [...text].map((digit, i) => {
+      const [width, path] = splitDigits[digit];
+      const position = x + 12;
+      x += width + 4;
+      const glyph = `<path fill-rule="evenodd" d="${path}"/>`;
+      let parts = `<g class="split-left">${glyph}</g>`;
+
+      // 末尾だけに帯と同じ向きの切れ目を残す。光はこの隙間を通る。
+      if (i === text.length - 1) {
+        const id = `live-cut-${index}`;
+        const c = width * .51;
+        const top = c + 28.8, bottom = c - 28.8, gap = 1.88;
+        parts = `
+          <clipPath id="${id}-a"><path d="M-80 -30H${top - gap}L${bottom - gap} 130H-80Z"/></clipPath>
+          <clipPath id="${id}-b"><path d="M${top + gap} -30H145V130H${bottom + gap}Z"/></clipPath>
+          <g class="split-left"><g clip-path="url(#${id}-a)">${glyph}</g></g>
+          <g class="split-right"><g clip-path="url(#${id}-b)">${glyph}</g></g>
+          <path class="split-light" stroke="currentColor" stroke-width="1.8" pathLength="1"
+                d="M${c + 21} -8L${c - 21} 108"/>`;
+      }
+      return `<g class="split-digit" style="--digit:${i}" transform="translate(${position} 0) skewX(-7)">${parts}</g>`;
+    });
+    const width = x + 10;
+    return `<svg class="split-number" viewBox="0 -6 ${width} 112" width="${width / 112}em" height="1em"
+                 aria-hidden="true" fill="currentColor">${digits.join('')}</svg><span class="sr">${text}</span>`;
+  }
+
+  $$('[data-count]').forEach((el, index) => {
     const days = Math.ceil((new Date(el.dataset.count) - Date.now()) / 864e5);
     const b = $('b', el);
-    const band = el.closest('.next, .live-hero');
-    let run = () => {};
-    if (band && !calm) {
-      const seen = new IntersectionObserver((es) => {
-        if (!es.some((e) => e.isIntersecting)) return;
-        seen.disconnect();
-        // ページの切り替えが広がりきる前に切り込む
-        setTimeout(() => { band.classList.add('is-in'); run(); }, band.matches('.live-hero') ? (window.eveMoved ? 420 : 120) : 0);
-      }, { threshold: band.matches('.live-hero') ? 0 : .45 });
-      seen.observe(band);
+    if (days > 0) {
+      el.classList.add('is-split');
+      if (days > 99) el.classList.add('is-long');
+      b.innerHTML = splitNumber(days, index);
+    } else {
+      el.classList.add('is-word');
+      b.textContent = days > -2 ? 'TODAY' : 'ENDED';
+      $('span', el).textContent = '';
     }
-    if (days > 99) el.classList.add('is-long');
-    if (days <= 0) { el.classList.add('is-word'); b.textContent = days > -2 ? 'TODAY' : 'ENDED'; $('span', el).textContent = ''; return; }
-    if (calm) { b.textContent = days; band?.classList.add('is-in'); return; }
-    run = () => {
-      const t0 = performance.now();
-      (function tick(t) {
-        const k = Math.min(1, Math.max(0, (t - t0) / 1200));
-        b.textContent = Math.round(days * (1 - (1 - k) ** 4));
-        if (k < 1) requestAnimationFrame(tick);
-      })(t0);
-    };
-    if (band) b.textContent = days; else run();
+
+    const band = el.closest('.next, .live-hero');
+    if (!band) return;
+    if (calm) { band.classList.add('is-in'); return; }
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      seen.disconnect();
+      // 青い帯と数字のアニメーションを同時に開始する。
+      const delay = band.matches('.live-hero') ? (window.eveMoved ? 420 : 120) : 0;
+      setTimeout(() => band.classList.add('is-in'), delay);
+    }, { threshold: band.matches('.live-hero') ? 0 : .45 });
+    seen.observe(band);
   });
 
   // ---- 絞り込みボタン ----

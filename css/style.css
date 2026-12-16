@@ -114,12 +114,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes snap-b { from { translate: 70% calc(var(--s) * -.7); } }
 @keyframes snap-in { from { opacity: 0; translate: 60px 0; } }
 .next-label { font-family: var(--serif); font-size: 18px; }
-.shard .next-count b { font-size: clamp(120px, 13vw, 230px); }
+.shard .next-count b { font-size: clamp(108px, 11.4vw, 204px); }
 .shard .next-count span { font-size: clamp(16px, 1.5vw, 24px); }
 .shard .next-info h2 { font-size: clamp(24px, 2.9vw, 46px); line-height: 1.25; margin: 4px 0 6px; }
 .next-count { display: flex; align-items: baseline; gap: 12px; font-family: var(--serif); line-height: 1; }
 .next-count b { font-weight: 700; font-size: clamp(80px, 8vw, 136px); font-variant-numeric: lining-nums; letter-spacing: -.03em; }
 .next-count span { font-size: 18px; }
+/* NEXT LIVE / Split。字形の動きは帯の .is-in に同期させる。 */
+.next-count.is-word b { font-family: 'Reggae One', var(--serif); font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.next .next-count.is-split { align-items: center; gap: 1.3vw; transform: rotate(-3.2deg); }
+.next .next-count.is-split b { font-size: clamp(108px, 12vw, 214px); }
+.next .next-count.is-split > span { transform: translateY(1.95em); letter-spacing: .055em; }
+.next .next-count.is-long > span { transform: translateY(1.45em); }
+.live-hero .next-count.is-split b { transform: rotate(-3.2deg); }
+.split-number { display: block; overflow: visible; }
+.split-light { opacity: 0; stroke-dasharray: 1.01; }
+.is-in .split-digit { animation: split-show 121ms calc(235ms + var(--digit) * 45ms) linear backwards; }
+.is-in :is(.split-left, .split-right) {
+  animation: split-join 485ms calc(235ms + var(--digit) * 45ms) cubic-bezier(.165, .84, .44, 1) backwards;
+}
+.split-left { --from: -20px 23px; }
+.split-right { --from: 23px -32px; }
+.is-in .split-light { animation: split-shine 500ms calc(410ms + var(--digit) * 35ms) linear; }
+@keyframes split-show { from { opacity: 0; } }
+@keyframes split-join { from { translate: var(--from); } to { translate: 0 0; } }
+@keyframes split-shine {
+  0% { opacity: 1; stroke-dashoffset: 1.015; }
+  50% { opacity: 1; stroke-dashoffset: .015; }
+  100% { opacity: 0; stroke-dashoffset: .015; }
+}
 .next-info h2 { font-size: clamp(19px, 1.8vw, 28px); font-weight: 400; line-height: 1.45; }
 .next-info p { font-family: var(--serif); font-variant-numeric: lining-nums; }
 .next-go { flex: none; padding: 7px 0; border-bottom: 1px solid; font-weight: 400; transition: translate 400ms var(--ease); }
@@ -327,7 +350,7 @@ button.track:hover, button.track.is-now { color: var(--blue); padding-left: 6px;
 .live-hero .next-slash { inset: 0; clip-path: polygon(calc(var(--cut) + var(--k) + 6px) 0, calc(var(--cut) + var(--k) + 12px) 0, calc(var(--cut) - var(--k) + 12px) 100%, calc(var(--cut) - var(--k) + 6px) 100%); }
 .live-hero .title { font-size: clamp(40px, 5.6vw, 96px); }
 .live-hero .next-count { flex-direction: column; align-items: flex-start; gap: 6px; }
-.live-hero .next-count b { margin-left: -.03em; font-size: min(35vw, 60svh); line-height: .92; }
+.live-hero .next-count b { margin-left: -.03em; font-size: min(29.5vw, 56svh); line-height: 1; }
 .live-hero .next-count span { font-size: clamp(20px, 2.2vw, 36px); }
 .live-hero .next-info h2 { margin: 8px 0 14px; font-size: clamp(32px, min(4.2vw, 8svh), 78px); line-height: 1.15; text-wrap: balance; }
 .live-hero .next-info p { font-size: clamp(15px, 1.2vw, 21px); }
@@ -379,8 +402,13 @@ button.track:hover, button.track.is-now { color: var(--blue); padding-left: 6px;
 /* 当日は数字の代わりに TODAY と出す */
 .next .next-count.is-word b { font-size: clamp(50px, 6vw, 110px); }
 .live-hero .next-count.is-word b { font-size: 13vw; line-height: 1.2; }
-.next .next-count.is-long b { font-size: clamp(90px, 10vw, 190px); }
-.live-hero .next-count.is-long b { font-size: min(24vw, 56svh); }
+.next .next-count.is-long b { font-size: clamp(73px, 8.55vw, 166px); }
+.live-hero .next-count.is-long b { font-size: min(19vw, 50svh); }
+@media (min-width: 761px) and (max-width: 1020px) {
+  .next .next-count.is-split b { font-size: 11.5vw; }
+  .next .next-count.is-long b { font-size: 8vw; }
+  .next .next-count.is-split > span { font-size: 13px; }
+}
 @media (max-width: 980px) {
   .next .is-b { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; }
   .menu-btn { position: relative; z-index: 2; display: block; width: 48px; height: 48px; margin-right: -12px; }
@@ -407,7 +435,7 @@ button.track:hover, button.track.is-now { color: var(--blue); padding-left: 6px;
   .live-hero .shard.is-a { grid-area: 1 / 1; padding: calc(var(--head) + 22px) var(--pad) 64px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), 0 100%); }
   .live-hero .shard.is-b { grid-area: 2 / 1; align-items: flex-start; margin-top: -58px; padding: 84px var(--pad) 76px; clip-path: polygon(0 64px, 100% 0, 100% calc(100% - var(--s)), 0 100%); }
   .live-hero .next-count b { font-size: min(62vw, 46svh); }
-  .live-hero .next-count.is-long b { font-size: 46vw; } .live-hero .next-count.is-word b { font-size: 25vw; }
+  .live-hero .next-count.is-long b { font-size: 38vw; } .live-hero .next-count.is-word b { font-size: 25vw; }
   .live-hero .next-slash { display: none; }
 }
 @media (max-width: 900px) {
@@ -434,7 +462,10 @@ button.track:hover, button.track.is-now { color: var(--blue); padding-left: 6px;
   .next:hover .shard { translate: none; }
   .shard.is-a { padding-top: 46px; translate: none; clip-path: polygon(0 var(--s), 100% 0, 100% 160px, 0 216px); }
   .shard.is-b { flex-direction: column; justify-content: flex-start; gap: 12px; padding: 228px var(--pad) 0; translate: none; clip-path: polygon(0 222px, 100% 166px, 100% calc(100% - var(--s)), 0 100%); }
-  .next .next-count b { font-size: 132px; }
+  .next .next-count.is-split { gap: min(4vw, 16px); }
+  .next .next-count.is-split b { font-size: min(30vw, 120px); }
+  .next .next-count.is-long b { font-size: min(25vw, 103px); }
+  .next .next-count.is-split > span { font-size: min(4vw, 15px); transform: translateY(1.45em); }
   .next .next-count.is-word b { font-size: 84px; line-height: 1.4; }
   .next-slash { inset: 0 -20px; clip-path: polygon(0 219px, 100% 160px, 100% 165px, 0 224px); }
   .hero-now { right: var(--pad); bottom: 84px; max-width: none; }
