@@ -61,7 +61,11 @@
     hero.style.setProperty('--dwell', DWELL + 'ms');
     let index = 0;
     let timer = 0;
+    let due = 0;
+    let left = 0;
+    let reading = false; // 詳細を開いているか
     let paused = calm;
+    const wait = (ms) => { clearTimeout(timer); due = performance.now() + ms; timer = setTimeout(() => show(index + 1), ms); };
 
     function show(i) {
       index = (i + slides.length) % slides.length;
@@ -84,7 +88,7 @@
         setTimeout(() => hero.classList.add('is-full'), 500);
       }
       clearTimeout(timer);
-      if (!paused) timer = setTimeout(() => show(index + 1), DWELL);
+      if (!paused) wait(DWELL);
     }
     function setPaused(v) {
       paused = v;
@@ -115,7 +119,9 @@
       const d = e.changedTouches[0].clientX - startX;
       if (Math.abs(d) > 50) show(index + (d < 0 ? 1 : -1));
     }, { passive: true });
-    document.addEventListener('visibilitychange', () => { clearTimeout(timer); if (!document.hidden && !paused) show(index); });
+    document.addEventListener('visibilitychange', () => { if (reading) return; clearTimeout(timer); if (!document.hidden && !paused) show(index); });
+    document.addEventListener('eve:open', () => { reading = true; clearTimeout(timer); left = Math.max(600, due - performance.now()); });
+    document.addEventListener('eve:close', () => { reading = false; if (!paused) wait(left); });
     if (paused) setPaused(true);
     show(0);
   }
@@ -160,7 +166,17 @@
   });
 
   // ---- 絞り込みボタン ----
-  const change = (fn) => (document.startViewTransition && !calm ? document.startViewTransition(fn).ready.catch(() => {}) : fn());
+  // 絞り込む間だけボタンを画面の切り替えから切り離し、つまみの動きを止めない（ページの移動では、ほかの要素と一緒に現れる）
+  let filtering = null;
+  function change(fn) {
+    if (!document.startViewTransition || calm) { fn(); return; }
+    const root = document.documentElement;
+    root.classList.add('is-filtering');
+    const vt = document.startViewTransition(fn);
+    filtering = vt;
+    vt.ready.catch(() => {});
+    vt.finished.catch(() => {}).then(() => { if (filtering === vt) root.classList.remove('is-filtering'); });
+  }
   function tabs(host, items, draw) {
     host.setAttribute('role', 'group');
     host.setAttribute('aria-label', '絞り込み');
@@ -281,15 +297,31 @@
   if (rail) drag(rail);
 
   const grid = $('[data-grid]');
+  let shown = works; // 詳細の「前へ・次へ」で送る範囲
   if (grid) {
-    let shown = works;
     const pick = (key) => works.filter((w) => key === 'all' || w.group === key || (key === 'tie' && w.tie));
     tabs($('[data-disco-tabs]'), [['all', 'ALL'], ['album', 'ALBUM'], ['single', 'SINGLE'], ['tie', 'TIE-UP'], ['other', 'OTHER']].map(([k, l]) => [k, l, pick(k).length]), (key) => {
       shown = pick(key);
       grid.innerHTML = shown.map((w) => `<li>${card(w, '#' + w.id)}</li>`).join('');
       watchCovers();
     });
+  }
 
+  // ---- 曲や本の詳細：どのページからでも、その場に重ねて開く ----
+  if (window.EVE_DETAIL) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="work" aria-labelledby="work-title">
+      <button class="work-close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="work-stage"><img class="work-img" alt=""></div>
+      <div class="work-text">
+        <div class="work-body" tabindex="-1" autofocus>
+          <p class="work-kind"></p>
+          <h2 id="work-title"></h2>
+          <p class="work-note"></p>
+          <div class="work-more"></div>
+        </div>
+        <div class="work-move"><button type="button" data-move="-1"></button><button type="button" data-move="1"></button></div>
+      </div>
+    </dialog>`);
     const dialog = $('dialog.work');
     const stage = $('.work-stage', dialog);
     const detail = window.EVE_DETAIL;
@@ -381,16 +413,28 @@
         b.innerHTML = `<img src="img/img_${x.id}.webp" alt="" width="48" height="48"><span><small>${b.dataset.move > 0 ? 'Next' : 'Prev'}</small>${x.title}</span>`;
         b.setAttribute('aria-label', `${b.dataset.move > 0 ? '次' : '前'}へ：${x.title}`);
       });
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) { dialog.showModal(); document.dispatchEvent(new Event('eve:open')); }
       dialog.scrollTop = 0;
       $('.work-body', dialog).scrollTop = 0;
       if (!calm) img.animate([{ filter: 'grayscale(1)', clipPath: 'circle(20% at 50% 50%)' }, { filter: 'grayscale(0)', clipPath: 'circle(100% at 50% 50%)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
+    // 開くと履歴を1つ足す。「戻る」でも閉じるボタンでも、いま見ていた位置に戻る
     const fromHash = () => open(decodeURIComponent(location.hash.slice(1)));
-    const go = (w) => { history.replaceState(null, '', '#' + w.id); open(w.id); };
+    const go = (w) => { history.replaceState(history.state, '', '#' + w.id); open(w.id); };
     const move = (d) => go(around(d));
-    addEventListener('hashchange', fromHash);
+    addEventListener('popstate', fromHash);
     fromHash();
+    document.addEventListener('click', (ev) => {
+      const link = ev.target.closest('a[href*="#"]');
+      if (!link || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return; // 別タブで開く操作は、そのまま通す
+      const url = new URL(link.href);
+      const id = decodeURIComponent(url.hash.slice(1));
+      const here = url.pathname === location.pathname || url.pathname.endsWith('/index-discography.html');
+      if (!here || !works.some((w) => w.id === id)) return;
+      ev.preventDefault();
+      history.pushState({ work: true }, '', '#' + id);
+      open(id);
+    });
     $$('[data-move]', dialog).forEach((b) => b.addEventListener('click', () => move(Number(b.dataset.move))));
     dialog.addEventListener('click', (e) => {
       const b = e.target.closest('[data-play]');
@@ -402,7 +446,12 @@
     dialog.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
     $('.work-close', dialog).addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => { stop(); history.replaceState(null, '', location.pathname + location.search); });
+    dialog.addEventListener('close', () => {
+      stop();
+      document.dispatchEvent(new Event('eve:close'));
+      if (history.state?.work) history.back();
+      else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
   }
   watchCovers();
   // カーソルが入った場所から色が広がる
@@ -440,7 +489,7 @@
   // ---- 現れる動き、年表の現在地 ----
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.snap').forEach((ul) => $$('li', ul).forEach((li, i) => li.style.setProperty('--i', i)));
-  $$('.block-head, .tabs, .news, .rail, .show, .past, .years li').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+  $$('.block-head, .block:not(.is-first) > .tabs, .news, .rail, .show, .past, .years li').forEach((el) => { el.classList.add('rv'); io.observe(el); });
   const yearIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-now', e.isIntersecting)), { rootMargin: '-35% 0px -45% 0px' });
   $$('.years li').forEach((el) => yearIO.observe(el));
 })();
