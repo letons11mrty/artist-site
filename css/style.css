@@ -108,7 +108,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :is(.next, .live-hero).is-in .is-a { animation: snap-a 460ms 130ms cubic-bezier(.12, .9, .16, 1) backwards; }
 :is(.next, .live-hero).is-in .is-b { animation: snap-b 460ms 130ms cubic-bezier(.12, .9, .16, 1) backwards; }
 :is(.next, .live-hero).is-in .is-b > * { animation: snap-in 520ms 300ms var(--ease) backwards; }
-:is(.next, .live-hero).is-in .is-b > .next-go { animation-delay: 380ms; }
 @keyframes slash { 0% { opacity: 1; mask: linear-gradient(#000 0 0) 0 0 / 100% 0 no-repeat; } 38% { opacity: 1; mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat; } 100% { opacity: 0; mask: linear-gradient(#000 0 0) 0 100% / 100% 100% no-repeat; } }
 @keyframes snap-a { from { translate: -60% calc(var(--s) * .6); } }
 @keyframes snap-b { from { translate: 70% calc(var(--s) * -.7); } }
@@ -145,11 +144,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .next-info h2 { font-size: clamp(19px, 1.8vw, 28px); font-weight: 400; line-height: 1.45; }
 .next-info p { font-family: var(--serif); font-variant-numeric: lining-nums; }
-.next-go { flex: none; padding: 7px 0; border-bottom: 1px solid; font-weight: 400; transition: translate 400ms var(--ease); }
-.next:hover .next-go { translate: 8px 0; }
 
 /* 見出し・ニュース・曲名・ボタンは元のサイトと同じ書体 */
-h1, h2, h3, .news strong, .more :is(a, button), .tabs button, .grid b, .grid small, .rail b, .rail small, .btn, .hero-list button, .hero-kind, .hero-go, .next-go, .work-kind, .work-move button, .years a, .past li, .foot-top, .sns { font-family: var(--serif); font-weight: 400; }
+h1, h2, h3, .news strong, .more :is(a, button), .tabs button, .grid b, .grid small, .rail b, .rail small, .btn, .hero-list button, .hero-kind, .hero-go, .work-kind, .work-move button, .years a, .past li, .foot-top, .sns { font-family: var(--serif); font-weight: 400; }
 
 /* ---------- 見出しと区画 ---------- */
 .block { padding: clamp(72px, 13svh, 140px) var(--pad) 0; }
