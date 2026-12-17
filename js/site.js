@@ -342,7 +342,7 @@
   let shown = works; // 詳細の「前へ・次へ」で送る範囲
   if (grid) {
     const pick = (key) => works.filter((w) => key === 'all' || w.group === key || (key === 'tie' && w.tie));
-    tabs($('[data-disco-tabs]'), [['all', 'ALL'], ['album', 'ALBUM'], ['single', 'SINGLE'], ['tie', 'TIE-UP'], ['other', 'OTHER']].map(([k, l]) => [k, l, pick(k).length]), (key) => {
+    tabs($('[data-disco-tabs]'), [['all', 'ALL'], ['album', 'ALBUM'], ['single', 'SINGLE'], ['tie', 'TIE-UP'], ['other', 'OTHER']].map(([k, l]) => [k, l, '']), (key) => {
       shown = pick(key);
       grid.innerHTML = shown.map((w) => `<li>${card(w, '#' + w.id)}</li>`).join('');
       watchCovers();
